@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name 		Fap Titans cheat
 // @description 1HP monsters & Free additional boss chests
-// @version		1.4.0_2025-07-24
+// @version		1.5.0_2025-07-27
 // @author		Grey83
 // @match		*://faptitans.com*
 // @icon		https://cdn.faptitans.com/s1/rc/favicon.ico
 // @run-at		context-menu
 // @grant		none
+// @downloadURL	https://github.com/Grey83/JavaScripts-for-Tampermonkey/raw/refs/heads/master/faptitans_small_automatizations.user.js
+// @updateURL	https://github.com/Grey83/JavaScripts-for-Tampermonkey/raw/refs/heads/master/faptitans_small_automatizations.user.js
 // ==/UserScript==
 
 const order = [6, 2, 3, 0, 1, 4, 5]/*, skillNames = ["Swift hand", "Ancestor forces", "Philosopher stone", "Goldminer", "Guild master power", "Master attack", "Blessing"]*/;
@@ -62,17 +64,17 @@ oneHPCheck.onchange = function() {
 oneHPLabel.appendChild(oneHPCheck);
 oneHPLabel.appendChild(oneHPText);
 cheatToolbar.appendChild(oneHPLabel);
-/*
-// Сундуки пропали. То ли мне забанили эту возможность, то ли её что-то. Ну и фиг с этой помойкой.
-var chestsLabel = document.createElement('label'), chestsCheck = document.createElement('input'), chestsText = document.createTextNode('Free additional boss chests '), chestsTimer;
+
+var chestsLabel = document.createElement('label'), chestsCheck = document.createElement('input'), chestsText = document.createTextNode('Auto open boss chests '), chestsTimer;
 chestsCheck.type = 'checkbox';
 chestsCheck.checked = true;
 if(chestsCheck.checked) {
-	chestsTimer = window.setInterval(chestsCallback, 100);
+	chestsTimer = window.setInterval(chestsCallback, 250);
 }
 chestsCheck.onchange = function() {
 	if(this.checked) {
-		chestsTimer = window.setInterval(chestsCallback, 100);
+		chestsCallback();
+		chestsTimer = window.setInterval(chestsCallback, 250);
 	}
 	else {
 		clearInterval(chestsTimer);
@@ -81,7 +83,7 @@ chestsCheck.onchange = function() {
 chestsLabel.appendChild(chestsCheck);
 chestsLabel.appendChild(chestsText);
 cheatToolbar.appendChild(chestsLabel);
-*/
+
 var visibleLabel = document.createElement('label'), visibleCheck = document.createElement('input'), visibleText = document.createTextNode('Hide Monsters  ');
 visibleCheck.type = 'checkbox';
 visibleCheck.checked = true;
@@ -212,30 +214,53 @@ function oneHPCallback() {
 	}
 
 	battle = window._U.get('battle');
-	if(pev_hp != (hp = battle.get('monsterHP')) && hp > 1) {
+	if(battle !== undefined && pev_hp != (hp = battle.get('monsterHP')) && hp > 1) {
 		battle.set('monsterHP', 1);
 		pev_hp = hp;
 	}
 
 	battle = window._U.get('sexpedition').get('battle');
-	if(pev_hp != (hp = battle.get('monsterHP')) && hp > 1) {
+	if(battle !== undefined && pev_hp != (hp = battle.get('monsterHP')) && hp > 1) {
 		battle.set('monsterHP', 1);
 		pev_hp = hp;
 	}
 	// window._U.get('raid_bosses').get('battle').get('monsterHP'); // монстры в башне
 }
-/*
+
 function chestsCallback() {
-	chest = window._U.get("album").get("bossChests");
-	const tries = chest.get("tries");
-	if(0 < tries && tries < 3) {
-		open++;
-		open %= 3;
-// window._U.get("album").get("bossChests").get("chests").models[индекс_от_0_до_2].get("reward") равно undefined при закрытом сундуке
-		chest.set("tries", !open ? 3 : 0);
+	const chestPopup = document.body.getElementsByClassName("m-popup openchest")[0];
+	if(chestPopup !== undefined) {
+		const chestLeftBox = chestPopup.getElementsByClassName("openchest-left-box")[0];
+		if(chestLeftBox !== undefined) {
+			const chestClose = chestLeftBox.getElementsByClassName("openchest-close-box")[0];
+			if(!open && chestClose !== undefined) {
+				const btn = chestClose.getElementsByClassName("btnContentWrap")[0]
+				if(btn !== undefined) btn.click();
+			}
+
+			const chestBoxAll = chestLeftBox.getElementsByClassName("openchest-bonus-box-all")[0];
+			if(chestBoxAll !== undefined) {
+				const chestBonus = chestBoxAll.getElementsByClassName("openchest-bonus-box free chest")[0];
+				if(chestBonus !== undefined) {
+					const btn = chestBonus.getElementsByClassName("openchest-bonus-btn free")[0];
+					if(btn !== undefined) btn.click();
+				}
+			}
+		}
+	}
+
+	if(window._U !== undefined) {
+		chest = window._U.get("album").get("bossChests");
+		const tries = chest.get("tries");
+		if(0 < tries && tries < 3) {
+			open++;
+			open %= 3;
+			// window._U.get("album").get("bossChests").get("chests").models[индекс_от_0_до_2].get("reward") равно undefined при закрытом сундуке
+			chest.set("tries", !open ? 3 : 0);
+		}
 	}
 }
-*/
+
 function visibleCallback() {
 	if(document.body.getElementsByClassName("monster")[0] !== undefined
 	&& (document.body.getElementsByClassName("monster")[0].style.display === 'none') !== visibleCheck.checked) {
