@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Rutor dark restyler
+// @name         Rutor restyler
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-14
+// @version      2026-12-16
 // @description  try to take over the world!
 // @author       Grey83
 // @match        http://rutor.info/*
@@ -22,9 +22,9 @@
 			width: 0px !important;
 		}
 
-		body, .hidehead, .hidebody { background-color: #222 !important; }
+		body, .hidehead, .hidebody { background-color: #212830 !important; }
 		h1, h2 > a { color: #7bf !important; }
-		#download { background-color: #420 !important; }
+		#download { background-color: #136 !important; }
 		/* спойлеры */
 		.hidewrap, .hidehead, hidearea {
 		    border: 1px solid !important;
@@ -32,7 +32,7 @@
 			border-color: #888 !important;
 		}
 		.hidewrap, .hidehead, hidearea {
-		    background-color: #333 !important;
+		    background-color: #151b23 !important;
 		}
 		font, span { color: #7bf !important; }
 
@@ -43,17 +43,20 @@
 			color: #7bf !important;
 		}
 		tr.backgr:hover { background-color: #555 !important; }
-		tr.tum { background-color: #333 !important; }
+		tr.tum { background-color: #151b23 !important; }
+		tr.gai { background-color: #212830 !important; }
 		tr.tum:hover, tr.gai:hover, a:hover {
 		    background-color: #04b !important;
 			color: #7f0 !important;
 		}
 
 		/* комментарии */
-		.c_h { background-color: #222 !important; }
-		.c_t { background-color: #444 !important; }
+		.c_h { background-color: #151b23 !important; }
+		.c_t { background-color: #2a313c !important; }
+		.c_h_a { color: #151b23 !important; }
+		.c_t_a { color: #151b23 !important; }
 		fieldset {
-			background-color: #333 !important;
+			background-color: #19324d !important;
 			border-radius: 8px !important;}
     `
 }))
