@@ -1,213 +1,361 @@
 // ==UserScript==
-// @name         Habr restyler
-// @namespace    http://tampermonkey.net/
-// @version      2026-12-16
+// @name		 Habr restyler
+// @namespace	http://tampermonkey.net/
+// @version	  2026-12-17
 // @description  try to take over the world!
-// @author       Grey83
-// @match        https://habr.com/*
-// @icon         https://habr.com/favicon.ico
+// @author	   Grey83
+// @match		https://habr.com/*
+// @icon		 https://habr.com/favicon.ico
 // @run-at		 document-idle
-// @grant        none
+// @grant		none
 // ==/UserScript==
 
 (function() {
-    'use strict';
+	'use strict';
 
 	(document.head || document.documentElement).append(Object.assign(document.createElement("style"), {
-    type: "text/css",
-    textContent: `
-	    /* плавающая панель заголовка */
+	type: "text/css",
+	textContent: `
+		:root {
+			--bg-dark:   #151b23;	/* bgColor-active*/
+			--bg-medium: #212830;	/* bgColor-selected */
+			--bg-light:  #2a313c;	/* bgColor-disabled */
+
+			--color-cyan: #4cb6eb;
+			--color-chartreuse: #83b300;
+			--color-slate: #6b8694;
+			--color-sea: #19324d;
+			/*--color-: #3d444d;*/
+		}
+
+		/* border radius 0px 0px 32px 32px */
 		.tm-header {
-			background-color: #151b23 !important;
-			border: 2px solid !important;
 			border-radius: 0px 0px 32px 32px !important;
-			border-color: #151b23 !important; /* 3d444d */
-			outline: 1px solid #6b8694 !important;
-	    }
-		.section-title {
-			font-weight: bold;
-			color: #4cb6eb !important;
-	    }
+		}
 
-		.tm-pagination,
-		.tm-article-author__company,
-		.user-card,
-		.tm-company-profile-card,
-		.tm-article-presenter__content,
-		.tm-rss-button,
-		.tm-users-list__sorting-panel,
-		.editor-title,
-		.editor-body,
-		.tm-editor__bottom,
-		.tm-comment-form__textarea {
-			background-color: #151b23 !important;
-			border: 4px solid !important;
-			border-radius: 8px !important;
-			border-color: #151b23 !important;
-	    }
-		.md-editor {
-		    background-color: #2a313c !important;
-	    }
-
-		/* навигация по новым сообщениям */
-		.tm-comment-navigation__block {
-		    background-color: #2a313c !important;
-			border: 1px solid !important;
-			border-color: #4cb6eb !important;
-	    }
-		.tm-comment-navigation__counter {
-		    color: #83b300 !important;
-			background-color: #151b23 !important;
-	    }
-		.tm-comment-navigation__button_refresh > svg {
-		    color: #bb0 !important;
-	    }
-
-	    /* Стрелки вверх и вниз */
-	    .tm-votes-lever__icon {
-		    color: #262 !important;
-	    }
-	    /* Стрелки вниз */
-	    .tm-votes-lever__icon_arrow-down {
-		    color: #622 !important;
-	    }
-
-		.tm-profile__body,
+		/* border radius 8px */
+		.align-right,
 		.article-snippet,
+		.conversations-page__body,
+		.conversations-page__header,
+		.editor-body,
+		.editor-title,
+		.form,
+		.md-editor-panel,
+		.md-panel-scroller,
+		.meta-container,
+		.options,
+		.scroll-content,
+		.tm-article-author__company,
 		.tm-article-list-block__item,
-		.tm-comment,
-		.tm-navigation-dropdown__options,
+		.tm-article-presenter__content,
 		.tm-articles-list__item,
-		.tm-user-comment-card,
+		.tm-comment,
+		.tm-comment-form,
+		.tm-comment-form__textarea,
+		.tm-companies,
+		.tm-company-profile-card,
+		.tm-editor__bottom,
+		.tm-editor__bottom-inner,
+		.tm-editor__wrapper,
+		.tm-hubs-list,
+		.tm-navigation-dropdown__option-button,
+		.tm-navigation-dropdown__option-button:hover,
 		.tm-page__top,
-		.tm-editor__wrapper {
-		    background-color: #2a313c !important;
-			border: 4px solid !important;
+		.tm-pagination,
+		.tm-profile__body,
+		.tm-rss-button,
+		.tm-user-apps__list,
+		.tm-user-comment-card,
+		.tm-users-list,
+		.tm-users-list__sorting-panel,
+		.user-card {
 			border-radius: 8px !important;
-			border-color: #2a313c !important;
-	    }
+		}
+
+		/* border radius 8px 8px 2px 2px */
+		.tabs {
+			border-radius: 8px 8px 2px 2px !important;
+		}
+
+		/* border radius 8px 8px 0px 0px */
+		.tm-comment__header,
+		.tm-comment__header_is-by-op,
+		.tm-comment__header_is-mine,
+		.tm-comment__header_is-new,
+		.tm-sticky-header {
+			border-radius: 8px 8px 0px 0px !important;
+		}
+
+		/* border 0px */
+		.conversations-page__body,
+		.md-editor-panel,
+		.md-panel-scroller,
+		.scroll-content,
+		.tm-comment-form,
+		.tm-companies,
+		.tm-editor__bottom-inner,
+		.tm-hubs-list,
+		.tm-navigation-dropdown__option-button,
+		.tm-navigation-dropdown__option-button:hover,
+		.tm-users-list {
+			border: 0px solid !important;
+		}
+
+		/* border 1px */
+		.tm-comment-navigation__block {
+			border: 1px solid !important;
+		}
+
+		/* border 2px */
+		.tabs,
+		.tm-editor__bottom,
+		.tm-header {
+			border: 2px solid !important;
+		}
+
+		/* border 4px */
+		.article-snippet,
+		.editor-body,
+		.editor-title,
+		.meta-container,
+		.tm-article-author__company,
+		.tm-article-list-block__item,
+		.tm-article-presenter__content,
+		.tm-articles-list__item,
+		.tm-comment,
+		.tm-comment-form__textarea,
+		.tm-comment__header,
+		.tm-comment__header_is-by-op,
+		.tm-comment__header_is-mine,
+		.tm-comment__header_is-new,
+		.tm-company-profile-card,
+		.tm-editor__bottom,
+		.tm-editor__wrapper,
+		.tm-page__top,
+		.tm-pagination,
+		.tm-profile__body,
+		.tm-rss-button,
+		.tm-user-comment-card,
+		.tm-users-list__sorting-panel,
+		.user-card {
+			border: 4px solid !important;
+		}
+
+		/* light bg */
+		.article-snippet,
+		.conversations-page__body,
+		.form,
+		.md-editor,
+		.modal-window,
+		.tabs,
+		.tm-article-list-block__item,
+		.tm-articles-list__item,
+		.tm-comment,
+		.tm-comment-navigation__block,
+		.tm-editor__wrapper,
+		.tm-navigation-filters-spoiler,
+		.tm-page__top,
+		.tm-profile__body,
+		.tm-section-name,
+		.tm-user-comment-card,
 		.tm-user-notification-base,
 		.tm-block_spacing-bottom,
 		.tm-sticky-header,
 		.tm-tracker-publication-table,
 		.navigation-menu,
 		.content-wrapper,
-		.tm-navigation-dropdown__wrapper {
-		    background-color: #2a313c !important;
-	    }
-		.tm-sticky-header {
-			border-radius: 8px 8px 0px 0px !important;
-			border-color: #2a313c !important;
-	    }
-		.tm-tracker-publication-table__row {
-			border-bottom: 1px solid #6b8694;
-	    }
-		.tm-tracker-publication-table__row_new {
-		    background-color: #19324d !important;
-			border-bottom: 1px solid #4cb6eb;
-	    }
-
-	    .tm-comment-form,
+		.tm-navigation-dropdown__wrapper,
+		.tm-navigation-filters-spoiler__content,
+		.tm-comment-form,
+		.tm-user-apps__list,
 		.tm-users-list,
-		.tm-navigation-dropdown__option-button:hover {
-		    background-color: #2a313c !important;
-			border: 0px solid !important;
-			border-radius: 8px !important;
-			border-color: #2a313c !important;
-	    }
-	    .tabs, .active {
-		    background-color: #2a313c !important;
-			border: 2px solid !important;
-		    border-color: #2a313c !important;
-			border-radius: 8px 8px 2px 2px !important;
-	    }
-		.active,
-		.tm-navigation-sorting,
-		.md-editor-panel {
-		    background-color: #151b23 !important;
-			border-color: #151b23 !important;
-	    }
-		.tm-editor__bottom {
-			border: 2px solid !important;
-			border-color: #6b8694 !important;
-	    }
-		.md-panel-scroller,
-		.tm-editor__bottom-inner,
-		.scroll-content,
-		.md-editor-panel {
-			border: 0px solid !important;
-			border-radius: 8px !important;
+		.tm-companies,
+		.tm-hubs-list {
+			background-color: var(--bg-light) !important;
 		}
 
+		/* medium bg */
+		.article-card-list,
+		.daily-articles-block__button-container,
+		.tm-article-comments__article-snippet,
+		.tm-block__body,
+		.tm-block__header,
+		.tm-block_spacing-around,
+		.tm-block_spacing-bottom,
+		.tm-block_spacing-top,
+		.tm-bordered-card,
+		.tm-comments-wrapper__wrapper,
+		.tm-comments-wrapper__wrapper,
+		.tm-layout,
+		.tm-layout__wrapper {
+			background-color: var(--bg-medium) !important;
+		}
+
+		/* dark bg */
+		input,
+		thead,
+		.active,
+		.align-right,
+		.base-popover,
+		.conversations-page__header,
+		.editor-body,
+		.editor-title,
+		.md-editor-panel,
+		.meta-container,
+		.meta-container,
+		.options,
+		.primary-navigation,
+		.tm-article-author__company,
+		.tm-article-presenter__content,
+		.tm-comment-form__textarea,
+		.tm-comment-navigation__counter,
 		.tm-comment__header,
-		.tm-comment__header_is-by-op,
-		.tm-comment__header_is-mine,
-		.meta-container {
-			border: 4px solid !important;
-			border-radius: 8px 8px 0px 0px !important;
-	    }
-		.tm-comment__header,
-		.meta-container {
-		    background-color: #151b23 !important;
-			border-color: #151b23 !important;
-	    }
-		.tm-comment__header_is-by-op {
-		    background-color: #141 !important;
-			border-color: #141 !important;
-	    }
+		.tm-company-profile-card,
+		.tm-editor__bottom,
+		.tm-footer,
+		.tm-footer-menu,
+		.tm-header,
+		.tm-navigation-dropdown__option-button,
+		.tm-navigation-sorting,
+		.tm-pagination,
+		.tm-rss-button,
+		.tm-specs__categories,
+		.tm-specs__subcategories_wrapper,
+		.tm-chips__suggest-item,
+		.tm-textarea__textarea,
+		.tm-users-list__sorting-panel,
+		.user-card {
+			background-color: var(--bg-dark) !important;
+		}
+
+		/* outline cyan */
+		.tm-chips__suggest-item:hover,
+		.tm-comment__header_is-mine:focus,
+		.tm-comment__header_is-new:focus,
+		.tm-navigation-dropdown__options {
+			outline: 1px solid var(--color-cyan) !important;
+		}
+
+		/* outline chartreuse */
 		.tm-comment__header_is-by-op:focus {
-			outline: 1px solid #83b300 !important;
-	    }
+			outline: 1px solid var(--color-chartreuse) !important;
+		}
+
+		/* outline slate */
+		.align-right,
+		.tm-header {
+			outline: 1px solid var(--color-slate) !important;
+		}
+
+		/* light border */
+		.article-snippet,
+		.tabs,
+		.tm-article-list-block__item,
+		.tm-articles-list__item,
+		.tm-comment,
+		.tm-editor__wrapper,
+		.tm-page__top,
+		.tm-profile__body,
+		.tm-sticky-header,
+		.tm-user-comment-card {
+			border-color: var(--bg-light) !important;
+		}
+
+		/* dark border */
+		.active,
+		.editor-body,
+		.editor-title,
+		.md-editor-panel,
+		.meta-container,
+		.meta-container,
+		.tm-article-author__company,
+		.tm-article-presenter__content,
+		.tm-comment-form__textarea,
+		.tm-comment__header,
+		.tm-company-profile-card,
+		.tm-editor__bottom,
+		.tm-header,
+		.tm-navigation-sorting,
+		.tm-pagination,
+		.tm-rss-button,
+		.tm-users-list__sorting-panel,
+		.user-card {
+			border-color: var(--bg-dark) !important;
+		}
+
+		/* плавающая панель заголовка */
+		.tm-header {
+			border-radius: 0px 0px 32px 32px !important;
+		}
+		.section-title,
+		.title {
+			color: var(--color-cyan) !important;
+			font-weight: bold !important;
+			text-decoration: underline #666 2px !important;
+		}
+		/* навигация по новым сообщениям */
+		.tm-comment-navigation__block {
+			border-color: var(--color-cyan) !important;
+		}
+		.tm-comment-navigation__counter {
+			color: var(--color-chartreuse) !important;
+		}
+		.tm-comment-navigation__button_refresh > svg {
+			color: #bb0 !important;
+		}
+		/* Стрелки вверх и вниз */
+		.tm-votes-lever__icon {
+			color: #262 !important;
+		}
+		/* Стрелки вниз */
+		.tm-votes-lever__icon_arrow-down {
+			color: #622 !important;
+		}
+		.list-item,
+		.tm-tracker-publication-table__row {
+			border-bottom: 1px solid var(--color-slate) !important;
+		}
+		.tm-tracker-publication-table__row_new {
+			background-color: var(--color-sea) !important;
+			border-bottom: 1px solid var(--color-cyan) !important;
+		}
+		.tm-navigation-dropdown__option-button:hover {
+			color: var(--bg-dark) !important;
+			background-color: var(--color-cyan) !important;
+		}
+		.active,
+		.option:hover {
+			font-weight: bold !important;
+			color: var(--color-cyan) !important; /* 43b300 */
+		}
+		.tm-editor__bottom {
+			border-color: var(--color-slate) !important;
+		}
+		.tm-comment__header_is-by-op {
+			background-color: #141 !important;
+			border-color: #141 !important;
+		}
 		.tm-comment__header_is-mine {
-		    background-color: #136 !important;
+			background-color: #136 !important;
 			border-color: #136 !important;
-	    }
-		.tm-comment__header_is-mine:focus {
-			outline: 1px solid #4cb6eb !important;
-	    }
+		}
 		time {
 			text-shadow: 0 0 3px #333 !important;
-	    }
-		.tm-comment__header_is-new {
-			border: 4px solid !important;
-			border-radius: 8px 8px 0px 0px !important;
-		    background-color: #19324d !important; /* 4cb6eb */
-			border-color: #19324d !important;
-	    }
-		.tm-comment__header_is-new:focus {
-			outline: 1px solid #4cb6eb !important;
-	    }
-		blockquote {
-		    background-color: #444 !important;
 		}
-
-		.tm-layout,
-		.tm-layout__wrapper,
-		.tm-article-comments__article-snippet,
-		.tm-block_spacing-around,
-		.tm-comments-wrapper__wrapper,
-		.tm-block_spacing-top,
-		.tm-comments-wrapper__wrapper,
-		.tm-bordered-card, .article-card-list,
-		.daily-articles-block__button-container,
-		.tm-block_spacing-bottom,
-		.tm-block__header,
-		.tm-block__body {
-		    background-color: #212830 !important;
-	    }
-
-		thead,
-		.tm-footer-menu,
-		.tm-footer,
-		.primary-navigation {
-		    background-color: #151b23 !important;
-	    }
-/*
-		.floating-image {
-		    visibility: hidden !important;
-			height: 0px !important;
-			width: 0px !important;
-		}*/
-    `
+		.option:hover,
+		.tm-comment__header_is-new,
+		.tm-specs__cat-wrapper:hover,
+		.tm-specs__cat-wrapper_active,
+		.tm-specs__subcat:hover,
+		.tm-chips__suggest,
+		.tm-user-charge {
+			background-color: var(--color-sea) !important; /* 4cb6eb */
+			border-color: var(--color-sea) !important;
+		}
+		blockquote {
+			background-color: #3d444d !important;/* #444 */
+		}
+	`
 }))
 })();
