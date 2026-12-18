@@ -6,48 +6,59 @@
 // @author       Grey83
 // @match        http://rutor.info/*
 // @icon         https://rutor.info/favicon.ico
-// @run-at		 document-idle
+// @run-at       document-idle
 // @grant        none
 // ==/UserScript==
 
 (function() {
-    'use strict';
+	'use strict';
 
 	(document.head || document.documentElement).append(Object.assign(document.createElement("style"), {
-    type: "text/css",
-    textContent: `
+	type: "text/css",
+	textContent: `
 		#up, #logo, #news_table, .sideblock2, #sidebar > div:nth-child(1), #down {
-		    visibility: hidden !important;
+			visibility: hidden !important;
 			height: 0px !important;
 			width: 0px !important;
 		}
+
+/*, #menu_right_side > a > img*/
 
 		body, .hidehead, .hidebody { background-color: #212830 !important; }
 		h1, h2 > a { color: #7bf !important; }
 		#download { background-color: #136 !important; }
 		/* спойлеры */
 		.hidewrap, .hidehead, hidearea {
-		    border: 1px solid !important;
+			border: 1px solid !important;
 			border-radius: 4px !important;
 			border-color: #888 !important;
 		}
 		.hidewrap, .hidehead, hidearea {
-		    background-color: #151b23 !important;
+			background-color: #151b23 !important;
 		}
-		font, span { color: #7bf !important; }
+		font, span, legend { color: #7bf !important; }
 
-		tr, a { color: #bbb !important; }
-		tr.backgr {
-		    background-blend-mode: multiply !important;
+		tr > a, a { color: #d1d7e0 !important; } /* bbb */
+		#menu, .menu_b div, tr.backgr {
+			background-blend-mode: multiply !important;
 			background-color: #555 !important;
 			color: #7bf !important;
 		}
 		tr.backgr:hover { background-color: #555 !important; }
-		tr.tum { background-color: #151b23 !important; }
-		tr.gai { background-color: #212830 !important; }
-		tr.tum:hover, tr.gai:hover, a:hover {
-		    background-color: #04b !important;
+		tr.tum {
+			color: #9198a1 !important;
+			background-color: #151b23 !important;
+		}
+		tr {
+			color: #d1d7e0 !important;
+			background-color: #2a313c !important; /* 212830 */
+		}
+		tr.gai:hover, tr.tum:hover, a:hover {
 			color: #7f0 !important;
+			background-color: #04a !important;
+		}
+		input, select {
+			background-color: #6b8694 !important;
 		}
 
 		/* комментарии */
@@ -55,9 +66,9 @@
 		.c_t { background-color: #2a313c !important; }
 		.c_h_a { color: #151b23 !important; }
 		.c_t_a { color: #151b23 !important; }
-		fieldset {
+		fieldset, fieldset > form > table > tbody > tr {
 			background-color: #19324d !important;
 			border-radius: 8px !important;}
-    `
+	`
 }))
 })();
