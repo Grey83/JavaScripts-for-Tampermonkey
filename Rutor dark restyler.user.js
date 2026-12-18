@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rutor restyler
 // @namespace    http://tampermonkey.net/
-// @version      2026-12-16
+// @version      2026-12-18
 // @description  try to take over the world!
 // @author       Grey83
 // @match        http://rutor.info/*
@@ -22,8 +22,6 @@
 			width: 0px !important;
 		}
 
-/*, #menu_right_side > a > img*/
-
 		body, .hidehead, .hidebody { background-color: #212830 !important; }
 		h1, h2 > a { color: #7bf !important; }
 		#download { background-color: #136 !important; }
@@ -34,9 +32,11 @@
 			border-color: #888 !important;
 		}
 		.hidewrap, .hidehead, hidearea {
-			background-color: #151b23 !important;
+		    background-color: #151b23 !important;
 		}
-		font, span, legend { color: #7bf !important; }
+		font, span, legend, #index > table > tbody > tr > td[align|=right] { color: #7bf !important; }
+		span.green { color: #4d4 !important; }
+		span.red { color: #d44 !important; }
 
 		tr > a, a { color: #d1d7e0 !important; } /* bbb */
 		#menu, .menu_b div, tr.backgr {
@@ -45,13 +45,14 @@
 			color: #7bf !important;
 		}
 		tr.backgr:hover { background-color: #555 !important; }
+		tr {
+			color: #bca !important;
+		}
 		tr.tum {
-			color: #9198a1 !important;
 			background-color: #151b23 !important;
 		}
-		tr {
-			color: #d1d7e0 !important;
-			background-color: #2a313c !important; /* 212830 */
+		tr.gai {
+			background-color: #2a313c !important;
 		}
 		tr.gai:hover, tr.tum:hover, a:hover {
 			color: #7f0 !important;
