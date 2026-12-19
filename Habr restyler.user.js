@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name		 Habr restyler
 // @namespace	http://tampermonkey.net/
-// @version	  2026-12-17
+// @version	  2026-12-19
 // @description  try to take over the world!
 // @author	   Grey83
 // @match		https://habr.com/*
@@ -31,6 +31,7 @@
 		/* border radius 0px 0px 32px 32px */
 		.tm-header {
 			border-radius: 0px 0px 32px 32px !important;
+			box-shadow: 0 0 8px #fff !important;
 		}
 
 		/* border radius 8px */
@@ -41,6 +42,7 @@
 		.editor-body,
 		.editor-title,
 		.form,
+		.icons,
 		.md-editor-panel,
 		.md-panel-scroller,
 		.meta-container,
@@ -150,6 +152,7 @@
 		.modal-window,
 		.tabs,
 		.tm-article-list-block__item,
+		.tm-article-presenter__content,
 		.tm-articles-list__item,
 		.tm-comment,
 		.tm-comment-navigation__block,
@@ -160,7 +163,6 @@
 		.tm-section-name,
 		.tm-user-comment-card,
 		.tm-user-notification-base,
-		.tm-block_spacing-bottom,
 		.tm-sticky-header,
 		.tm-tracker-publication-table,
 		.navigation-menu,
@@ -173,9 +175,15 @@
 		.tm-companies,
 		.tm-hubs-list {
 			background-color: var(--bg-light) !important;
+			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+		}
+
+		.user-card {
+			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 		}
 
 		/* medium bg */
+		details,
 		.article-card-list,
 		.daily-articles-block__button-container,
 		.tm-article-comments__article-snippet,
@@ -197,17 +205,18 @@
 		thead,
 		.active,
 		.align-right,
+		.article-sticky-panel,
 		.base-popover,
 		.conversations-page__header,
 		.editor-body,
 		.editor-title,
+		.icons,
 		.md-editor-panel,
 		.meta-container,
 		.meta-container,
 		.options,
 		.primary-navigation,
 		.tm-article-author__company,
-		.tm-article-presenter__content,
 		.tm-comment-form__textarea,
 		.tm-comment-navigation__counter,
 		.tm-comment__header,
@@ -243,8 +252,7 @@
 		}
 
 		/* outline slate */
-		.align-right,
-		.tm-header {
+		.align-right {
 			outline: 1px solid var(--color-slate) !important;
 		}
 
@@ -252,6 +260,7 @@
 		.article-snippet,
 		.tabs,
 		.tm-article-list-block__item,
+		.tm-article-presenter__content,
 		.tm-articles-list__item,
 		.tm-comment,
 		.tm-editor__wrapper,
@@ -270,7 +279,6 @@
 		.meta-container,
 		.meta-container,
 		.tm-article-author__company,
-		.tm-article-presenter__content,
 		.tm-comment-form__textarea,
 		.tm-comment__header,
 		.tm-company-profile-card,
@@ -355,6 +363,40 @@
 		}
 		blockquote {
 			background-color: #3d444d !important;/* #444 */
+			box-shadow: 0 0 16px #151b23 !important;
+		}
+
+		/* -= Scrollbar =- */
+		/* width */
+		::-webkit-scrollbar {
+			width: 12px;
+			height: 12px;
+		}
+		/* the bottom corner of the scrollbar, where both horizontal and vertical scrollbars meet */
+		::-webkit-scrollbar-corner,
+		/* the track (progress bar) of the scrollbar */
+		::-webkit-scrollbar-track,
+		/* the track (progress bar) NOT covered by the handle */
+		::-webkit-scrollbar-track-piece {
+			background: #212830 !important;
+			box-shadow: inset 0 0 4px 4px #111 !important;
+		}
+		::-webkit-scrollbar-corner {
+			border-radius: 10px !important;
+		}
+		/* the draggable scrolling handle */
+		::-webkit-scrollbar-thumb {
+			background: #136 !important;
+			border-radius: 6px !important;
+			box-shadow: inset 0 0 4px 4px #25a !important;
+		}
+		/* hover */
+		::-webkit-scrollbar-thumb:hover {
+			box-shadow: inset 0 0 4px 2px #4cb6eb !important;
+		}
+		::-webkit-scrollbar-track-piece:hover,
+		::-webkit-scrollbar-corner:hover {
+			background: #3d444d !important;
 		}
 	`
 }))
