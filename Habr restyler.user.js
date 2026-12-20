@@ -2,12 +2,13 @@
 // @name        Habr restyler
 // @namespace   http://tampermonkey.net/
 // @version     2026-12-20
-// @description try to take over the world!
+// @description Changes the style of Habr pages from black to graphite
 // @author      Grey83
 // @match       https://habr.com/*
 // @icon        https://habr.com/favicon.ico
 // @run-at      document-start
 // @grant       none
+// @license     GNU GPLv3
 // ==/UserScript==
 
 (function() {
@@ -72,10 +73,13 @@
 		.tm-editor__bottom-inner,
 		.tm-editor__wrapper,
 		.tm-feed-settings-block,
+		.tm-feedback,
+		.tm-hub-card,
 		.tm-hubs-list,
 		.tm-hubs-list__sorting-panel,
 		.tm-navigation-dropdown__option-button,
 		.tm-navigation-dropdown__option-button:hover,
+		.tm-page__info,
 		.tm-page__top,
 		.tm-pagination,
 		.tm-profile__body,
@@ -97,9 +101,6 @@
 		/* border radius 8px 8px 0px 0px */
 		.active,
 		.tm-comment__header,
-		.tm-comment__header_is-by-op,
-		.tm-comment__header_is-mine,
-		.tm-comment__header_is-new,
 		.tm-sticky-header {
 			border-radius: 8px 8px 0px 0px !important;
 		}
@@ -144,9 +145,6 @@
 		.tm-comment,
 		.tm-comment-form__textarea,
 		.tm-comment__header,
-		.tm-comment__header_is-by-op,
-		.tm-comment__header_is-mine,
-		.tm-comment__header_is-new,
 		.tm-companies-rating,
 		.tm-company-basic-info,
 		.tm-company-profile-card,
@@ -178,7 +176,9 @@
 		.tm-companies,
 		.tm-editor__wrapper,
 		.tm-feed-settings-block,
+		.tm-feedback,
 		.tm-navigation-dropdown__wrapper,
+		.tm-page__info,
 		.tm-page__top,
 		.tm-profile__body,
 		.tm-sticky-header,
@@ -205,6 +205,7 @@
 		.btn,
 		.companies-rating,
 		.icons,
+		.footer,
 		.md-editor-panel,
 		.preview-card,
 		.tm-article-author__company,
@@ -233,9 +234,10 @@
 		.tm-block_spacing-top,
 		.tm-bordered-card,
 		.tm-comments-wrapper__wrapper,
-		.tm-comments-wrapper__wrapper,
 		.tm-layout,
-		.tm-layout__wrapper {
+		.tm-layout__wrapper,
+		.tm-page__header,
+		.tm-sandbox-articles-list__item {
 			background-color: var(--bg-medium) !important;
 		}
 
@@ -252,12 +254,14 @@
 		.conversations-page__header,
 		.editor-body,
 		.editor-title,
+		.footer,
 		.icons,
 		.meta-container,
 		.meta-container,
 		.options,
 		.preview-card,
 		.primary-navigation,
+		.sidebar-window,
 		.tm-article-author__company,
 		.tm-chips__suggest-item,
 		.tm-comment-form__textarea,
@@ -271,6 +275,7 @@
 		.tm-footer,
 		.tm-footer-menu,
 		.tm-header,
+		.tm-hub-card,
 		.tm-hubs-list__sorting-panel,
 		.tm-navigation-dropdown__option-button,
 		.tm-navigation-sorting,
@@ -307,7 +312,6 @@
 		}
 		.option:hover,
 		.tm-chips__suggest,
-		.tm-comment__header_is-new,
 		.tm-specs__cat-wrapper:hover,
 		.tm-specs__cat-wrapper_active,
 		.tm-specs__subcat:hover,
@@ -375,6 +379,11 @@
 			border-color: var(--bg-dark) !important;
 		}
 
+		.tm-comment__header_is-new {
+			background-color: var(--color-sea) !important; /* 4cb6eb */
+			border-color: var(--color-sea) !important;
+		}
+
 		/* floating header */
 		.tm-header {
 			border-radius: 0px 0px 32px 32px !important;
@@ -387,9 +396,10 @@
 			text-decoration: underline #666 2px !important;
 		}
 
-		/* summary button */ 
+		/* summary button */
 		.source-craft-summary-button:hover,
-		.tm-rss-button:hover {
+		.tm-rss-button:hover,
+		.tm-user-charge > div > div > ul > li > strong {
 			color: var(--color-cyan) !important;
 		}
 
