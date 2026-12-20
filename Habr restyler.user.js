@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name        Habr restyler
 // @namespace   http://tampermonkey.net/
-// @version     2026-12-19
+// @version     2026-12-20
 // @description try to take over the world!
 // @author      Grey83
-// @match		https://habr.com/*
+// @match       https://habr.com/*
 // @icon        https://habr.com/favicon.ico
 // @run-at      document-start
 // @grant       none
@@ -16,24 +16,26 @@
 	(document.head || document.documentElement).append(Object.assign(document.createElement("style"), {
 	type: "text/css",
 	textContent: `
+		/* frequently used colors */
 		:root {
-			--bg-dark:   #151b23;	/* bgColor-active*/
-			--bg-medium: #212830;	/* bgColor-selected */
-			--bg-light:  #2a313c;	/* bgColor-disabled */
+			--bg-dark:          #151b23;	/* bgColor-active*/
+			--bg-medium:        #212830;	/* bgColor-selected */
+			--bg-light:         #2a313c;	/* bgColor-disabled */
 
-			--color-cyan: #4cb6eb;
+			--color-cyan:       #4cb6eb;
 			--color-chartreuse: #83b300;
-			--color-slate: #6b8694;
-			--color-sea: #19324d;
-			/*--color-: #3d444d;*/
+			--color-slate:      #6b8694;
+			--color-sea:        #19324d;/*
+			--color-: #3d444d;*/
 		}
 
 		/* border radius 0px 0px 32px 32px */
 		.tm-header {
 			border-radius: 0px 0px 32px 32px !important;
-			box-shadow: 0 0 8px #fff !important;
+			box-shadow: 0 0 8px white !important;
 		}
 
+		/* border radius 23px */
 		.article-sticky-panel,
 		.icons,
 		.md-editor-panel {
@@ -43,6 +45,8 @@
 		/* border radius 8px */
 		.align-right,
 		.article-snippet,
+		.btn,
+		.companies-rating,
 		.conversations-page__body,
 		.conversations-page__header,
 		.editor-body,
@@ -60,12 +64,16 @@
 		.tm-comment-form,
 		.tm-comment-form__textarea,
 		.tm-companies,
+		.tm-companies-rating,
+		.tm-companies__sorting-panel,
+		.tm-company-basic-info,
 		.tm-company-profile-card,
 		.tm-editor__bottom,
 		.tm-editor__bottom-inner,
 		.tm-editor__wrapper,
 		.tm-feed-settings-block,
 		.tm-hubs-list,
+		.tm-hubs-list__sorting-panel,
 		.tm-navigation-dropdown__option-button,
 		.tm-navigation-dropdown__option-button:hover,
 		.tm-page__top,
@@ -126,6 +134,7 @@
 		/* border 4px */
 		.active,
 		.article-snippet,
+		.companies-rating,
 		.editor-body,
 		.editor-title,
 		.meta-container,
@@ -138,6 +147,8 @@
 		.tm-comment__header_is-by-op,
 		.tm-comment__header_is-mine,
 		.tm-comment__header_is-new,
+		.tm-companies-rating,
+		.tm-company-basic-info,
 		.tm-company-profile-card,
 		.tm-editor__bottom,
 		.tm-editor__wrapper,
@@ -189,11 +200,16 @@
 			background: var(--bg-light) !important;
 		}
 
+		/* shadow */
 		.article-sticky-panel,
+		.btn,
+		.companies-rating,
 		.icons,
 		.md-editor-panel,
 		.preview-card,
 		.tm-article-author__company,
+		.tm-companies-rating,
+		.tm-company-basic-info,
 		.tm-company-profile-card,
 		.tm-rss-button,
 		.tm-section-name,
@@ -232,6 +248,7 @@
 		.align-right,
 		.article-sticky-panel,
 		.base-popover,
+		.companies-rating,
 		.conversations-page__header,
 		.editor-body,
 		.editor-title,
@@ -246,11 +263,15 @@
 		.tm-comment-form__textarea,
 		.tm-comment-navigation__counter,
 		.tm-comment__header,
+		.tm-companies-rating,
+		.tm-companies__sorting-panel,
+		.tm-company-basic-info,
 		.tm-company-profile-card,
 		.tm-editor__bottom,
 		.tm-footer,
 		.tm-footer-menu,
 		.tm-header,
+		.tm-hubs-list__sorting-panel,
 		.tm-navigation-dropdown__option-button,
 		.tm-navigation-sorting,
 		.tm-pagination,
@@ -262,6 +283,37 @@
 		.tm-users-list__sorting-panel,
 		.user-card {
 			background-color: var(--bg-dark) !important;
+		}
+
+		/* cyan bg */
+		.readmore:hover,
+		.tm-feed-settings-block__button:hover,
+		.tm-feed-settings-block__button:focus,
+		.tm-feed-settings-block__link:hover,
+		.tm-feed-settings-block__link:focus {
+			background-color: var(--color-cyan) !important;
+			color: var(--bg-light) !important;
+			border: 1px solid #0000 !important;
+		}
+		.tm-navigation-dropdown__option-button:hover {
+			color: var(--bg-dark) !important;
+			background-color: var(--color-cyan) !important;
+		}
+
+		/* sea bg */
+		.tm-tracker-publication-table__row_new {
+			background-color: var(--color-sea) !important;
+			border-bottom: 1px solid var(--color-cyan) !important;
+		}
+		.option:hover,
+		.tm-chips__suggest,
+		.tm-comment__header_is-new,
+		.tm-specs__cat-wrapper:hover,
+		.tm-specs__cat-wrapper_active,
+		.tm-specs__subcat:hover,
+		.tm-user-charge {
+			background-color: var(--color-sea) !important; /* 4cb6eb */
+			border-color: var(--color-sea) !important;
 		}
 
 		/* outline cyan */
@@ -278,15 +330,6 @@
 		/* outline chartreuse */
 		.tm-comment__header_is-by-op:focus {
 			outline: 1px solid var(--color-chartreuse) !important;
-		}
-		.readmore:hover,
-		.tm-feed-settings-block__button:hover,
-		.tm-feed-settings-block__button:focus,
-		.tm-feed-settings-block__link:hover,
-		.tm-feed-settings-block__link:focus {
-			background-color: var(--color-cyan) !important;
-			color: var(--bg-light) !important;
-			border: 1px solid #0000 !important;
 		}
 
 		/* outline slate */
@@ -311,6 +354,7 @@
 
 		/* dark border */
 		.active,
+		.companies-rating,
 		.editor-body,
 		.editor-title,
 		.meta-container,
@@ -318,6 +362,8 @@
 		.tm-article-author__company,
 		.tm-comment-form__textarea,
 		.tm-comment__header,
+		.tm-companies-rating,
+		.tm-company-basic-info,
 		.tm-company-profile-card,
 		.tm-editor__bottom,
 		.tm-header,
@@ -329,23 +375,27 @@
 			border-color: var(--bg-dark) !important;
 		}
 
-		/* плавающая панель заголовка */
+		/* floating header */
 		.tm-header {
 			border-radius: 0px 0px 32px 32px !important;
 		}
+
 		.section-title,
 		.title {
 			color: var(--color-cyan) !important;
 			font-weight: bold !important;
 			text-decoration: underline #666 2px !important;
 		}
-		/* навигация по новым сообщениям */
-		.tm-comment-navigation__block {
-			border-color: var(--color-cyan) !important;
-		}
+
+		/* summary button */ 
 		.source-craft-summary-button:hover,
 		.tm-rss-button:hover {
 			color: var(--color-cyan) !important;
+		}
+
+		/* navigation between new messages */
+		.tm-comment-navigation__block {
+			border-color: var(--color-cyan) !important;
 		}
 		.tm-comment-navigation__counter {
 			color: var(--color-chartreuse) !important;
@@ -353,26 +403,22 @@
 		.tm-comment-navigation__button_refresh > svg {
 			color: #bb0 !important;
 		}
-		/* Стрелки вверх и вниз */
+
+		/* vote nuttons */
+		/* all arrows */
 		.tm-votes-lever__icon {
 			color: #262 !important;
 		}
-		/* Стрелки вниз */
+		/* arrow vote down */
 		.tm-votes-lever__icon_arrow-down {
 			color: #622 !important;
 		}
+
 		.list-item,
 		.tm-tracker-publication-table__row {
 			border-bottom: 1px solid var(--color-slate) !important;
 		}
-		.tm-tracker-publication-table__row_new {
-			background-color: var(--color-sea) !important;
-			border-bottom: 1px solid var(--color-cyan) !important;
-		}
-		.tm-navigation-dropdown__option-button:hover {
-			color: var(--bg-dark) !important;
-			background-color: var(--color-cyan) !important;
-		}
+
 		.active,
 		.close:hover,
 		.option:hover {
@@ -393,16 +439,7 @@
 		time {
 			text-shadow: 0 0 3px #333 !important;
 		}
-		.option:hover,
-		.tm-chips__suggest,
-		.tm-comment__header_is-new,
-		.tm-specs__cat-wrapper:hover,
-		.tm-specs__cat-wrapper_active,
-		.tm-specs__subcat:hover,
-		.tm-user-charge {
-			background-color: var(--color-sea) !important; /* 4cb6eb */
-			border-color: var(--color-sea) !important;
-		}
+
 		blockquote {
 			background-color: #3d444d !important;
 			box-shadow: 0 0 16px #151b23 !important;
@@ -441,10 +478,12 @@
 			background: #3d444d !important;
 		}
 
+		/* hiding and revealing */
 		.article-title {
 			display: inline-block !important;
 		}
-		.floating-image {
+		.floating-image,
+		a > img {
 			display: none !important;
 		}
 	`
