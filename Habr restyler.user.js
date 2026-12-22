@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Habr restyler
 // @namespace   http://tampermonkey.net/
-// @version     2026-12-20
+// @version     2026-12-22
 // @description Changes the style of Habr pages from black to graphite
 // @author      Grey83
 // @match       https://habr.com/*
@@ -30,6 +30,13 @@
 			--color-: #3d444d;*/
 		}
 
+		.tm-block {
+			background-color: #0000 !important;
+		}
+		.tm-misprint {
+			background-color: #0484 !important;
+		}
+
 		/* border radius 0px 0px 32px 32px */
 		.tm-header {
 			border-radius: 0px 0px 32px 32px !important;
@@ -39,15 +46,18 @@
 		/* border radius 23px */
 		.article-sticky-panel,
 		.icons,
-		.md-editor-panel {
+		.md-editor-panel,
+		.tm-misprint {
 			border-radius: 23px !important;
 		}
 
 		/* border radius 8px */
+		.about-subpage,
 		.align-right,
 		.article-snippet,
 		.btn,
-		.companies-rating,
+		.business-promoblock,
+		.companies-rating > .item,
 		.conversations-page__body,
 		.conversations-page__header,
 		.editor-body,
@@ -61,15 +71,16 @@
 		.tm-article-author__company,
 		.tm-article-list-block__item,
 		.tm-article-presenter__content,
+		.tm-article-subscription-controls__button,
+		.tm-chart-block,
 		.tm-comment,
 		.tm-comment-form,
 		.tm-comment-form__textarea,
 		.tm-companies,
-		.tm-companies-rating,
+		.tm-companies-rating__item,
 		.tm-companies__sorting-panel,
 		.tm-company-basic-info,
 		.tm-company-profile-card,
-		.tm-editor__bottom,
 		.tm-editor__bottom-inner,
 		.tm-editor__wrapper,
 		.tm-feed-settings-block,
@@ -77,6 +88,9 @@
 		.tm-hub-card,
 		.tm-hubs-list,
 		.tm-hubs-list__sorting-panel,
+		.tm-misprint__close,
+		.tm-misprint__container,
+		.tm-misprint__textarea,
 		.tm-navigation-dropdown__option-button,
 		.tm-navigation-dropdown__option-button:hover,
 		.tm-page__info,
@@ -99,7 +113,7 @@
 		}
 
 		/* border radius 8px 8px 0px 0px */
-		.active,
+		.tab-link.active,
 		.tm-comment__header,
 		.tm-sticky-header {
 			border-radius: 8px 8px 0px 0px !important;
@@ -120,22 +134,16 @@
 			border: 0px solid !important;
 		}
 
-		/* border 1px */
-		.tm-comment-navigation__block {
-			border: 1px solid !important;
-		}
-
 		/* border 2px */
 		.tabs,
-		.tm-editor__bottom,
 		.tm-header {
 			border: 2px solid !important;
 		}
 
 		/* border 4px */
-		.active,
+		.tab-link.active,
 		.article-snippet,
-		.companies-rating,
+		.companies-rating > .item,
 		.editor-body,
 		.editor-title,
 		.meta-container,
@@ -145,11 +153,11 @@
 		.tm-comment,
 		.tm-comment-form__textarea,
 		.tm-comment__header,
-		.tm-companies-rating,
+		.tm-companies-rating__item,
 		.tm-company-basic-info,
 		.tm-company-profile-card,
-		.tm-editor__bottom,
 		.tm-editor__wrapper,
+		.tm-misprint__container,
 		.tm-page__top,
 		.tm-pagination,
 		.tm-profile__body,
@@ -161,10 +169,10 @@
 
 		/* light bg */
 		.article-snippet,
+		.companies-rating > .item,
 		.content-wrapper,
 		.conversations-page__body,
 		.form,
-		.md-editor,
 		.modal-window,
 		.navigation-menu,
 		.tabs,
@@ -172,12 +180,13 @@
 		.tm-article-presenter__content,
 		.tm-comment,
 		.tm-comment-form,
-		.tm-comment-navigation__block,
 		.tm-companies,
+		.tm-companies-rating__item,
+		.tm-editor__bottom,
 		.tm-editor__wrapper,
 		.tm-feed-settings-block,
 		.tm-feedback,
-		.tm-navigation-dropdown__wrapper,
+		.tm-misprint__container,
 		.tm-page__info,
 		.tm-page__top,
 		.tm-profile__body,
@@ -191,7 +200,11 @@
 			background-color: var(--bg-light) !important;
 			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 		}
+		.md-editor,
 		.publication-type-label,
+		.tm-comment-navigation__block,
+		.tm-editor__bottom,
+		.tm-navigation-dropdown__wrapper,
 		.tm-navigation-filters-spoiler,
 		.tm-navigation-filters-spoiler__content {
 			background-color: var(--bg-light) !important;
@@ -201,17 +214,20 @@
 		}
 
 		/* shadow */
+		.about-subpage,
 		.article-sticky-panel,
 		.btn,
-		.companies-rating,
+		.business-promoblock,
+		.companies-rating > .item,
 		.icons,
-		.footer,
 		.md-editor-panel,
 		.preview-card,
 		.tm-article-author__company,
-		.tm-companies-rating,
+		.tm-article-subscription-controls__button,
 		.tm-company-basic-info,
 		.tm-company-profile-card,
+		.tm-misprint__close,
+		.tm-navigation-dropdown__options[style^="max-height:"],
 		.tm-rss-button,
 		.tm-section-name,
 		.user-card {
@@ -227,10 +243,7 @@
 		.tm-article-comments__article-snippet,
 		.tm-article-presenter__body,
 		.tm-articles-list__item,
-		.tm-block__body,
-		.tm-block__header,
 		.tm-block_spacing-around,
-		.tm-block_spacing-bottom,
 		.tm-block_spacing-top,
 		.tm-bordered-card,
 		.tm-comments-wrapper__wrapper,
@@ -246,15 +259,16 @@
 		input,
 		pre,
 		thead,
+		.about-subpage,
 		.active,
 		.align-right,
 		.article-sticky-panel,
+		.base-input__label_inline,
 		.base-popover,
-		.companies-rating,
+		.business-promoblock,
 		.conversations-page__header,
 		.editor-body,
 		.editor-title,
-		.footer,
 		.icons,
 		.meta-container,
 		.meta-container,
@@ -263,21 +277,24 @@
 		.primary-navigation,
 		.sidebar-window,
 		.tm-article-author__company,
+		.tm-article-subscription-controls__button,
+		.tm-chart-block,
 		.tm-chips__suggest-item,
 		.tm-comment-form__textarea,
 		.tm-comment-navigation__counter,
 		.tm-comment__header,
-		.tm-companies-rating,
 		.tm-companies__sorting-panel,
 		.tm-company-basic-info,
 		.tm-company-profile-card,
-		.tm-editor__bottom,
 		.tm-footer,
 		.tm-footer-menu,
 		.tm-header,
 		.tm-hub-card,
 		.tm-hubs-list__sorting-panel,
+		.tm-misprint__close,
+		.tm-misprint__textarea,
 		.tm-navigation-dropdown__option-button,
+		.tm-navigation-dropdown__options_absolute,
 		.tm-navigation-sorting,
 		.tm-pagination,
 		.tm-rss-button,
@@ -321,13 +338,14 @@
 		}
 
 		/* outline cyan */
-		.active,
 		.inline-block:hover,
 		.source-craft-summary-button:hover,
 		.tm-chips__suggest-item:hover,
 		.tm-comment__header_is-mine:focus,
 		.tm-comment__header_is-new:focus,
-		.tm-navigation-dropdown__options {
+		.tm-comment-navigation__block,
+		.tm-misprint,
+		.tm-navigation-dropdown__options[style^="max-height:"] {
 			outline: 1px solid var(--color-cyan) !important;
 		}
 
@@ -344,11 +362,14 @@
 
 		/* light border */
 		.article-snippet,
+		.companies-rating > .item,
 		.tabs,
 		.tm-article-list-block__item,
 		.tm-article-presenter__content,
 		.tm-comment,
+		.tm-companies-rating__item,
 		.tm-editor__wrapper,
+		.tm-misprint__container,
 		.tm-page__top,
 		.tm-profile__body,
 		.tm-sticky-header,
@@ -357,8 +378,7 @@
 		}
 
 		/* dark border */
-		.active,
-		.companies-rating,
+		.tab-link.active,
 		.editor-body,
 		.editor-title,
 		.meta-container,
@@ -366,14 +386,11 @@
 		.tm-article-author__company,
 		.tm-comment-form__textarea,
 		.tm-comment__header,
-		.tm-companies-rating,
 		.tm-company-basic-info,
 		.tm-company-profile-card,
-		.tm-editor__bottom,
 		.tm-header,
 		.tm-navigation-sorting,
 		.tm-pagination,
-		.tm-rss-button,
 		.tm-users-list__sorting-panel,
 		.user-card {
 			border-color: var(--bg-dark) !important;
@@ -390,7 +407,8 @@
 		}
 
 		.section-title,
-		.title {
+		.title,
+		.tm-misprint__title {
 			color: var(--color-cyan) !important;
 			font-weight: bold !important;
 			text-decoration: underline #666 2px !important;
@@ -398,14 +416,20 @@
 
 		/* summary button */
 		.source-craft-summary-button:hover,
+		.statistics-link:hover,
 		.tm-rss-button:hover,
 		.tm-user-charge > div > div > ul > li > strong {
 			color: var(--color-cyan) !important;
 		}
 
-		/* navigation between new messages */
-		.tm-comment-navigation__block {
-			border-color: var(--color-cyan) !important;
+		.statistics-link {
+			color: #3b9b5b !important;
+		}
+
+
+		.active {
+			outline: 1px solid var(--color-cyan) !important;
+			box-shadow: 0 0px 8px 0 rgba(76, 182, 235, 0.2), 0 2px 20px 0 rgba(76, 182, 235, 0.19);
 		}
 		.tm-comment-navigation__counter {
 			color: var(--color-chartreuse) !important;
@@ -425,18 +449,23 @@
 		}
 
 		.list-item,
+		.tm-block__body_variant-no-padding > div > div.publication,
 		.tm-tracker-publication-table__row {
 			border-bottom: 1px solid var(--color-slate) !important;
 		}
 
+		.companies-rating > .item+.item,
+		.tm-article-list-block__item:not(:first-child),
+		.tm-companies-rating__item+.tm-companies-rating__item {
+			margin-top: 8px !important;
+		}
+
 		.active,
+		.active > svg,
 		.close:hover,
 		.option:hover {
 			font-weight: bold !important;
-			color: var(--color-cyan) !important; /* 43b300 */
-		}
-		.tm-editor__bottom {
-			border-color: var(--color-slate) !important;
+			color: var(--color-cyan) !important;
 		}
 		.tm-comment__header_is-by-op {
 			background-color: #141 !important;
@@ -453,6 +482,10 @@
 		blockquote {
 			background-color: #3d444d !important;
 			box-shadow: 0 0 16px #151b23 !important;
+		}
+
+		.tm-bordered-card {
+			padding: 0px !important;
 		}
 
 		/* -= Scrollbar =- */
@@ -487,6 +520,8 @@
 		::-webkit-scrollbar-corner:hover {
 			background: #3d444d !important;
 		}
+
+		.tm-misprint { box-shadow: none !important; }
 
 		/* hiding and revealing */
 		.article-title {
